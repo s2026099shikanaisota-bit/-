@@ -1,19 +1,26 @@
-/* 情報デザインの改善前教材：意図的に装飾をほとんど付けていません。 */
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  padding: 30px 16px;
-  font-family: "Yu Gothic", "Meiryo", Arial, sans-serif;
-  background: #eef8fc;
-  color: #344b5a;
+:root {
+  --blue: #62b8d9;
+  --blue-dark: #3899bf;
+  --blue-light: #eaf7fc;
+  --blue-pale: #f4fbfe;
+  --text: #405968;
+  --subtext: #91a6b1;
+  --border: #e5eff3;
+  --red: #e34d58;
 }
 
-button,
-input,
-select {
+body {
+  margin: 0;
+  background: #f3f9fc;
+  color: var(--text);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+}
+
+button, input, select, textarea {
   font: inherit;
 }
 
@@ -21,715 +28,606 @@ button {
   cursor: pointer;
 }
 
-.app {
-  max-width: 850px;
-  margin: 0 auto;
+.header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 15px 5%;
 }
 
-/* ヘッダー */
-
-.app-header {
+.header-inner {
+  max-width: 1100px;
+  margin: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 8px 22px;
 }
 
-.header-left {
+.logo {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.app-icon {
-  width: 45px;
-  height: 45px;
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  object-fit: contain;
 }
 
-h1 {
+.logo h1 {
   margin: 0;
-  font-size: 25px;
-  color: #3299c6;
+  font-size: 21px;
+  color: var(--blue-dark);
 }
 
-.header-subtitle {
+.logo p {
   margin: 3px 0 0;
-  font-size: 12px;
-  color: #8298a5;
+  font-size: 11px;
+  color: var(--subtext);
 }
 
-.header-label {
-  padding: 8px 13px;
+.header-date {
+  color: var(--subtext);
+  font-size: 13px;
+}
+
+.container {
+  width: min(100% - 32px, 1000px);
+  margin: 28px auto;
+}
+
+.welcome {
+  background: linear-gradient(115deg, #dff3fb, #eff9fd);
   border-radius: 20px;
-  background: #d9f1fb;
-  color: #389bc5;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  padding: 27px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 23px;
 }
 
-/* ウェルカム */
-
-.welcome-section {
-  padding: 25px 28px;
-  margin-bottom: 22px;
-  border-radius: 18px;
-  background: linear-gradient(120deg, #c8edfb, #e5f7fd);
-}
-
-.welcome-small {
-  margin: 0 0 8px;
-  font-size: 11px;
+.welcome-label, .section-label {
+  color: var(--blue-dark);
+  font-size: 10px;
   font-weight: bold;
   letter-spacing: 2px;
-  color: #429ec4;
+  margin: 0 0 7px;
 }
 
-.welcome-section h2 {
-  margin: 0 0 8px;
-  color: #317eaa;
+.welcome h2 {
   font-size: 21px;
+  margin: 0 0 9px;
 }
 
-.welcome-section > p:last-child {
+.welcome p:last-child {
+  font-size: 12px;
+  color: #7895a4;
   margin: 0;
-  font-size: 13px;
-  color: #638da3;
 }
 
-/* セクション共通 */
+.welcome-icon {
+  font-size: 48px;
+}
 
-.calendar-section,
-.schedule-section,
-.study-section,
-.todo-section {
+.calendar-card, .daily-card, .todo-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
   padding: 25px;
   margin-bottom: 22px;
-  border-radius: 18px;
-  background: white;
-  box-shadow: 0 4px 16px rgba(87, 157, 185, 0.08);
+  box-shadow: 0 4px 16px rgba(65, 130, 155, 0.04);
 }
 
 .section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.section-subtitle {
-  margin: 0 0 5px;
-  color: #61b3d8;
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  gap: 12px;
 }
 
 .section-heading h2 {
   margin: 0;
-  font-size: 20px;
-  color: #38586c;
+  font-size: 19px;
 }
 
-.section-description {
-  margin: -10px 0 18px;
-  color: #8ba0aa;
+.today-button, .secondary-button {
+  background: #eff8fb;
+  color: var(--blue-dark);
+  border: 1px solid #d9edf5;
+  padding: 9px 14px;
+  border-radius: 9px;
   font-size: 12px;
-}
-
-/* =========================
-   カレンダー
-========================= */
-
-.today-button {
-  padding: 7px 17px;
-  border: 1px solid #9dd9f0;
-  border-radius: 20px;
-  background: white;
-  color: #399bc5;
-  font-size: 12px;
-  font-weight: bold;
 }
 
 .calendar-navigation {
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
-  margin: 15px 0 20px;
+  gap: 25px;
+  margin: 25px 0 18px;
 }
 
 .calendar-navigation h3 {
-  margin: 0;
-  color: #398fb6;
   font-size: 19px;
+  min-width: 125px;
+  text-align: center;
+  margin: 0;
 }
 
 .month-button {
-  width: 36px;
-  height: 36px;
   border: none;
-  border-radius: 50%;
-  background: #e5f6fc;
-  color: #399bc5;
-  font-size: 25px;
+  background: var(--blue-light);
+  color: var(--blue-dark);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 24px;
+  line-height: 1;
 }
 
-.month-button:hover,
-.today-button:hover {
-  background: #cdeefa;
-}
-
-.calendar-weekdays,
-.calendar-days {
+.calendar-weekdays, .calendar-days {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 
-.calendar-weekdays {
-  padding-bottom: 12px;
-  border-bottom: 1px solid #edf3f6;
-  color: #8198a5;
-  font-size: 13px;
-  font-weight: bold;
+.calendar-weekdays div {
+  text-align: center;
+  padding: 10px 0;
+  font-size: 12px;
+  color: #91a6b1;
 }
 
 .calendar-weekdays .sunday {
-  color: #ed8888;
+  color: #e28d98;
 }
 
 .calendar-weekdays .saturday {
-  color: #65a9d7;
-}
-
-.calendar-days {
-  row-gap: 7px;
-  padding-top: 10px;
+  color: #70a9d4;
 }
 
 .calendar-day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  justify-self: center;
-  width: 38px;
-  height: 43px;
-  padding: 3px;
-  border: none;
-  border-radius: 12px;
-  background: transparent;
-  color: #455e6e;
-  font-size: 13px;
+  min-width: 0;
+  min-height: 75px;
+  border: 1px solid #edf3f6;
+  background: white;
+  color: var(--text);
+  text-align: left;
+  padding: 7px;
+  position: relative;
+  transition: background 0.15s;
 }
 
 .calendar-day:hover {
-  background: #edf8fc;
+  background: #f0f9fd;
+}
+
+.calendar-day .day-number {
+  font-size: 13px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
 }
 
 .calendar-day.other-month {
-  color: #c4d0d6;
+  color: #c7d2d8;
+  background: #fbfcfd;
 }
 
-.calendar-day.today {
-  border: 1px solid #6cbce0;
-  color: #329ac6;
-  font-weight: bold;
-}
-
-.calendar-day.selected {
-  background: #53b4df;
+.calendar-day.today .day-number {
+  background: var(--blue);
   color: white;
   font-weight: bold;
 }
 
-.calendar-day.selected.today {
-  border-color: #53b4df;
+.calendar-day.selected {
+  background: #eaf7fc;
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
 }
 
-/* 日付の下の予定マークを横棒に変更 */
+.day-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 6px;
+}
 
-.calendar-day .day-dot {
-  width: 14px;
+.day-bar {
+  width: 100%;
   height: 4px;
-  margin-top: 3px;
-  border-radius: 4px;
-  background: #efb45d;
+  border-radius: 5px;
+  background: var(--blue);
 }
 
-.calendar-day.selected .day-dot {
-  background: white;
+.day-bar.study {
+  background: #71b99b;
 }
 
-/* カレンダー下部の凡例 */
+.day-bar.task {
+  background: #e8a45e;
+}
+
+.day-bar.urgent {
+  background: var(--red);
+}
+
+.day-bar.schedule {
+  background: #8b9bd1;
+}
+
+.day-more {
+  font-size: 9px;
+  color: var(--subtext);
+  margin-top: 2px;
+}
 
 .calendar-legend {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 20px;
-  color: #8297a3;
+  gap: 17px;
+  margin-top: 17px;
   font-size: 11px;
+  color: var(--subtext);
 }
 
 .calendar-legend span {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
-/* 凡例の丸を横棒に変更 */
-
-.legend-dot {
-  display: inline-block;
-  width: 14px;
+.calendar-legend i {
+  width: 18px;
   height: 4px;
-  border-radius: 4px;
+  border-radius: 5px;
 }
 
-.today-dot {
-  background: #53b4df;
+.legend-today {
+  background: var(--blue);
 }
 
-.plan-dot {
-  background: #efb45d;
+.legend-event {
+  background: #71b99b;
 }
 
-.selected-dot {
-  background: #8dadd0;
+.legend-deadline {
+  background: var(--red);
 }
 
-/* =========================
-   選択日付
-========================= */
-
-.selected-date {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 14px 17px;
-  margin-bottom: 22px;
-  border-radius: 12px;
-  background: #edf8fc;
-}
-
-.date-icon {
-  font-size: 25px;
-}
-
-.selected-date p {
-  margin: 0 0 4px;
-  color: #7e9aa9;
+.calendar-help {
   font-size: 11px;
+  color: var(--subtext);
+  margin: 13px 0 0;
 }
 
-.selected-date h3 {
-  margin: 0;
-  color: #348fb8;
-  font-size: 17px;
-}
-
-/* =========================
-   フォーム共通
-========================= */
-
-.form-group {
-  margin-bottom: 15px;
-}
-
-.form-group label,
-.todo-form label {
-  display: block;
-  margin-bottom: 7px;
-  color: #496575;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.form-group input,
-.form-group select,
-.form-row input {
-  width: 100%;
-  min-height: 43px;
-  padding: 10px 12px;
-  border: 1px solid #d9eaf1;
-  border-radius: 9px;
-  outline: none;
-  background: #fbfdfe;
-  color: #405b6c;
-  font-size: 13px;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-row input:focus {
-  border-color: #69bde0;
-  box-shadow: 0 0 0 3px rgba(105, 189, 224, 0.13);
-}
-
-.form-group input::placeholder,
-.form-row input::placeholder {
-  color: #b1c0c8;
-}
-
-/* =========================
-   スケジュール登録
-========================= */
-
-.time-row {
-  display: flex;
-  align-items: end;
-  gap: 12px;
-}
-
-.time-row .form-group {
-  flex: 1;
-  min-width: 0;
-}
-
-.time-separator {
-  padding-bottom: 27px;
-  color: #8ba0aa;
-  font-weight: bold;
-}
-
-.add-schedule-button,
-.add-study-button {
-  width: 100%;
-  min-height: 44px;
-  border: none;
-  border-radius: 10px;
-  background: #59b5df;
+.primary-button {
+  background: var(--blue);
   color: white;
-  font-size: 14px;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
   font-weight: bold;
+  font-size: 12px;
   transition: background 0.2s;
 }
 
-.add-schedule-button:hover,
-.add-study-button:hover {
-  background: #329dcf;
+.primary-button:hover {
+  background: var(--blue-dark);
 }
 
-/* =========================
-   予定一覧
-========================= */
-
-.plan-list-heading {
+.daily-summary {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 28px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #edf3f6;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 20px;
 }
 
-.plan-list-heading h3 {
-  margin: 0;
-  color: #456273;
-  font-size: 15px;
-}
-
-.plan-count {
-  padding: 4px 10px;
+.summary-chip {
+  background: #eff8fb;
+  color: #64899b;
+  padding: 7px 12px;
   border-radius: 20px;
-  background: #e4f5fb;
-  color: #399bc5;
   font-size: 11px;
 }
 
-.schedule-list,
-.study-list,
-.todo-list {
-  padding: 0;
-  margin: 0;
-  list-style: none;
+.daily-group {
+  margin-top: 25px;
 }
 
-/* スケジュールカード */
+.daily-group h3 {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
 
-.schedule-item {
+.category-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 9px;
+}
+
+.study-icon {
+  background: #e9f7ef;
+}
+
+.schedule-icon {
+  background: #eff0fc;
+}
+
+.task-icon {
+  background: #fff3e8;
+}
+
+.item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.schedule-item, .study-item, .todo-item {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 8px;
-  border-bottom: 1px solid #edf3f6;
-}
-
-.schedule-time {
-  flex-shrink: 0;
-  width: 105px;
-  color: #5387a0;
-  font-size: 12px;
-  font-weight: bold;
-  text-align: center;
-}
-
-.schedule-color {
-  width: 4px;
-  align-self: stretch;
-  min-height: 42px;
-  border-radius: 5px;
-  background: #75c4e6;
-}
-
-.schedule-item.type-学校 .schedule-color {
-  background: #65b7df;
-}
-
-.schedule-item.type-部活動 .schedule-color {
-  background: #e9ad65;
-}
-
-.schedule-item.type-習い事 .schedule-color {
-  background: #9c9cda;
-}
-
-.schedule-item.type-予定 .schedule-color {
-  background: #8cc6a7;
-}
-
-.schedule-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.schedule-type {
-  display: inline-block;
-  padding: 4px 9px;
-  margin-bottom: 5px;
-  border-radius: 6px;
-  background: #e5f5fc;
-  color: #368fb8;
-  font-size: 10px;
-  font-weight: bold;
-}
-
-.type-部活動 .schedule-type {
-  background: #fff2e3;
-  color: #c48a48;
-}
-
-.type-習い事 .schedule-type {
-  background: #f0efff;
-  color: #8580bd;
-}
-
-.type-予定 .schedule-type {
-  background: #e9f7ef;
-  color: #62a27d;
-}
-
-.schedule-title {
-  display: block;
-  overflow-wrap: anywhere;
-  color: #496171;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.delete-schedule-button,
-.delete-study-button,
-.delete-button {
-  flex-shrink: 0;
-  padding: 6px 10px;
-  border: none;
-  border-radius: 7px;
-  background: #fff0f0;
-  color: #df8585;
-  font-size: 11px;
-}
-
-.delete-schedule-button:hover,
-.delete-study-button:hover,
-.delete-button:hover {
-  background: #ffdddd;
-}
-
-/* =========================
-   勉強計画
-========================= */
-
-.study-item {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 14px 9px;
+  padding: 14px 10px;
   border-bottom: 1px solid #f0f4f6;
 }
 
-.study-item:last-child {
-  border-bottom: none;
-}
-
-.study-check,
-.todo-item input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  accent-color: #53b4df;
-  cursor: pointer;
-}
-
-.study-info {
+.item-info {
   flex: 1;
   min-width: 0;
 }
 
-.study-subject {
+.item-title {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.item-subtitle {
+  display: block;
+  color: var(--subtext);
+  font-size: 11px;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.item-time {
+  color: #7999a9;
+  font-size: 11px;
+  min-width: 85px;
+}
+
+.item-tag {
   display: inline-block;
-  padding: 4px 9px;
-  margin-bottom: 5px;
+  font-size: 10px;
+  padding: 4px 8px;
   border-radius: 6px;
-  background: #e5f5fc;
-  color: #368fb8;
+  background: #eff8fb;
+  color: var(--blue-dark);
+  margin-bottom: 5px;
+}
+
+.item-check {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--blue);
+  flex-shrink: 0;
+}
+
+.delete-button {
+  border: none;
+  background: #fff1f1;
+  color: #d77b83;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+.completed .item-title {
+  text-decoration: line-through;
+  color: #aab8bf;
+}
+
+.completed {
+  opacity: 0.65;
+}
+
+.urgent-text {
+  color: var(--red) !important;
+  font-weight: bold;
+}
+
+.deadline-text {
+  color: var(--red);
   font-size: 11px;
   font-weight: bold;
+  margin-top: 5px;
 }
-
-.study-content {
-  display: block;
-  overflow-wrap: anywhere;
-  color: #496171;
-  font-size: 13px;
-}
-
-.study-item.completed .study-content {
-  color: #a9b8bf;
-  text-decoration: line-through;
-}
-
-/* =========================
-   ToDo
-========================= */
-
-.todo-form {
-  margin: 15px 0 20px;
-}
-
-.form-row {
-  display: flex;
-  gap: 9px;
-}
-
-.form-row input {
-  flex: 1;
-  min-width: 0;
-}
-
-.form-row button {
-  min-width: 75px;
-  border: none;
-  border-radius: 9px;
-  background: #53b4df;
-  color: white;
-  font-size: 13px;
-  font-weight: bold;
-}
-
-.form-row button:hover {
-  background: #329dcf;
-}
-
-.todo-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 8px;
-  border-bottom: 1px solid #edf3f6;
-}
-
-.todo-text {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  color: #496171;
-  font-size: 13px;
-}
-
-.todo-item.completed .todo-text {
-  color: #a9b8bf;
-  text-decoration: line-through;
-}
-
-/* =========================
-   共通
-========================= */
 
 .empty-message {
-  padding: 22px 10px;
-  margin: 0;
-  color: #a0b2bc;
   text-align: center;
+  padding: 18px 8px;
+  color: #b0bec5;
   font-size: 12px;
 }
 
-.empty-message[hidden] {
-  display: none;
+.todo-form {
+  display: flex;
+  gap: 9px;
+  margin: 18px 0;
+}
+
+.todo-form input {
+  flex: 1;
+  min-width: 0;
+}
+
+input, select, textarea {
+  border: 1px solid #dce9ee;
+  background: #fbfdfe;
+  border-radius: 9px;
+  padding: 11px;
+  color: var(--text);
+  width: 100%;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(98,184,217,0.12);
 }
 
 footer {
-  padding: 10px;
-  color: #9aafb9;
   text-align: center;
-  font-size: 11px;
+  color: #afc0c8;
+  font-size: 10px;
+  padding: 15px;
 }
 
-footer p {
-  margin: 5px;
+.hidden {
+  display: none !important;
 }
 
-/* =========================
-   スマートフォン対応
-========================= */
+/* 登録画面 */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 70, 85, 0.45);
+  z-index: 1000;
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-panel {
+  width: min(100%, 480px);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: white;
+  border-radius: 19px;
+  padding: 25px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+}
+
+.modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.modal-heading h2 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.modal-date {
+  font-size: 12px;
+  color: var(--subtext);
+  margin: 7px 0 0;
+}
+
+.close-button {
+  background: #eff7fa;
+  color: #7294a3;
+  border: none;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  font-size: 23px;
+}
+
+.modal-panel label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 15px 0 7px;
+}
+
+.modal-panel textarea {
+  resize: vertical;
+}
+
+.time-area {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field-note {
+  color: var(--red);
+  font-size: 10px;
+  margin: 6px 0 0;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.modal-buttons button {
+  flex: 1;
+  padding: 13px;
+}
 
 @media (max-width: 600px) {
-  body {
-    padding: 12px 9px;
+  .container {
+    width: calc(100% - 20px);
+    margin: 15px auto;
   }
 
-  .app-header {
-    padding: 10px 5px 18px;
+  .header {
+    padding: 12px;
   }
 
-  h1 {
-    font-size: 21px;
+  .header-date {
+    font-size: 10px;
   }
 
-  .header-label {
-    font-size: 9px;
-    padding: 7px 9px;
+  .welcome {
+    padding: 20px;
   }
 
-  .welcome-section {
-    padding: 21px 18px;
+  .welcome h2 {
+    font-size: 17px;
   }
 
-  .welcome-section h2 {
-    font-size: 18px;
+  .welcome-icon {
+    font-size: 36px;
   }
 
-  .calendar-section,
-  .schedule-section,
-  .study-section,
-  .todo-section {
-    padding: 17px 13px;
+  .calendar-card, .daily-card, .todo-card {
+    padding: 15px;
     border-radius: 14px;
   }
 
-  .section-heading h2 {
-    font-size: 18px;
-  }
-
   .calendar-day {
-    width: 35px;
-    height: 40px;
+    min-height: 61px;
+    padding: 4px;
   }
 
-  .calendar-day .day-dot {
-    width: 12px;
-    height: 4px;
+  .calendar-day .day-number {
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
   }
 
   .calendar-legend {
@@ -737,33 +635,29 @@ footer p {
     font-size: 10px;
   }
 
-  .schedule-item {
-    gap: 7px;
-    padding: 12px 2px;
+  .section-heading h2 {
+    font-size: 16px;
   }
 
-  .schedule-time {
-    width: 88px;
+  .primary-button {
+    padding: 10px 12px;
+  }
+
+  .item-time {
+    min-width: 65px;
     font-size: 10px;
   }
 
-  .schedule-title {
+  .schedule-item, .study-item, .todo-item {
+    gap: 8px;
+    padding: 12px 4px;
+  }
+
+  .item-title {
     font-size: 12px;
   }
 
-  .delete-schedule-button,
-  .delete-study-button,
-  .delete-button {
-    padding: 6px 7px;
-  }
-
-  .time-row {
-    gap: 7px;
-  }
-
-  .study-item,
-  .todo-item {
-    gap: 8px;
-    padding: 12px 4px;
+  .modal-panel {
+    padding: 19px;
   }
 }
