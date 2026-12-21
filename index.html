@@ -1,238 +1,200 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf7fc">
   <title>Study ToDo</title>
-
-  <link rel="stylesheet" href="./style.css?v=2">
-
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="app">
 
-    <header class="app-header">
-      <div class="header-left">
-        <img class="app-icon" src="image/notebook.svg" alt="ノート">
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <img src="image/todo.svg" alt="" class="logo-icon">
         <div>
           <h1>Study ToDo</h1>
-          <p class="header-subtitle">毎日の予定を、ひとつにまとめよう。</p>
+          <p>毎日の予定を、すっきり管理。</p>
         </div>
       </div>
-      <span class="header-label">MY PLANNER</span>
-    </header>
+      <div class="header-date" id="header-date"></div>
+    </div>
+  </header>
 
-    <section class="welcome-section">
-      <p class="welcome-small">MY DAILY PLANNER</p>
-      <h2>今日も自分のペースで！</h2>
-      <p>学校も部活も勉強も、計画的に管理しよう。</p>
+  <main class="container">
+
+    <section class="welcome">
+      <div>
+        <p class="welcome-label">MY SCHEDULE</p>
+        <h2>今日も一歩ずつ進めよう！</h2>
+        <p>勉強も学校も部活動も、ここでまとめて管理。</p>
+      </div>
+      <div class="welcome-icon">📚</div>
     </section>
 
-    <!-- カレンダー -->
-    <section class="calendar-section">
+    <section class="calendar-card">
       <div class="section-heading">
         <div>
-          <p class="section-subtitle">CALENDAR</p>
+          <p class="section-label">CALENDAR</p>
           <h2>カレンダー</h2>
         </div>
-        <button type="button" id="today-button" class="today-button">
-          今日
-        </button>
+        <button id="today-button" class="today-button">今日に戻る</button>
       </div>
 
       <div class="calendar-navigation">
-        <button type="button" id="prev-month" class="month-button" aria-label="前の月">‹</button>
+        <button id="prev-month" class="month-button" aria-label="前の月">‹</button>
         <h3 id="calendar-month"></h3>
-        <button type="button" id="next-month" class="month-button" aria-label="次の月">›</button>
+        <button id="next-month" class="month-button" aria-label="次の月">›</button>
       </div>
 
       <div class="calendar-weekdays">
-        <span class="sunday">日</span>
-        <span>月</span>
-        <span>火</span>
-        <span>水</span>
-        <span>木</span>
-        <span>金</span>
-        <span class="saturday">土</span>
+        <div class="sunday">日</div>
+        <div>月</div>
+        <div>火</div>
+        <div>水</div>
+        <div>木</div>
+        <div>金</div>
+        <div class="saturday">土</div>
       </div>
 
       <div id="calendar-days" class="calendar-days"></div>
 
       <div class="calendar-legend">
-        <span><i class="legend-dot today-dot"></i>今日</span>
-        <span><i class="legend-dot plan-dot"></i>予定あり</span>
-        <span><i class="legend-dot selected-dot"></i>選択中</span>
+        <span><i class="legend-today"></i>今日</span>
+        <span><i class="legend-event"></i>予定あり</span>
+        <span><i class="legend-deadline"></i>期限が近い課題</span>
+      </div>
+
+      <p class="calendar-help">日付をクリックすると、予定を登録できます。</p>
+    </section>
+
+    <section class="daily-card" id="daily-section">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">DAILY SCHEDULE</p>
+          <h2 id="selected-date-text">選択した日の予定</h2>
+        </div>
+        <button id="add-event-button" class="primary-button">＋ 予定を追加</button>
+      </div>
+
+      <div class="daily-summary" id="daily-summary"></div>
+
+      <div class="daily-group">
+        <h3><span class="category-icon study-icon">📚</span> 勉強計画</h3>
+        <ul id="study-list" class="item-list"></ul>
+        <p id="study-empty" class="empty-message">勉強計画はまだありません。</p>
+      </div>
+
+      <div class="daily-group">
+        <h3><span class="category-icon schedule-icon">📅</span> 学校・部活動・その他</h3>
+        <ul id="schedule-list" class="item-list"></ul>
+        <p id="schedule-empty" class="empty-message">予定はまだありません。</p>
+      </div>
+
+      <div class="daily-group">
+        <h3><span class="category-icon task-icon">📝</span> 課題・提出物</h3>
+        <ul id="entry-list" class="item-list"></ul>
+        <p id="entry-empty" class="empty-message">課題はまだありません。</p>
       </div>
     </section>
 
-    <!-- 選択日 -->
-    <div class="selected-date">
-      <span class="date-icon">📅</span>
-      <div>
-        <p>選択している日付</p>
-        <h3 id="selected-date-text"></h3>
-      </div>
-    </div>
-
-    <!-- 日々のスケジュール -->
-    <section class="schedule-section">
+    <section class="todo-card">
       <div class="section-heading">
         <div>
-          <p class="section-subtitle">DAILY SCHEDULE</p>
-          <h2>1日のスケジュール</h2>
-        </div>
-      </div>
-
-      <p class="section-description">
-        学校・部活動・習い事などの予定を登録できます。
-      </p>
-
-      <form id="schedule-form" class="schedule-form">
-
-        <div class="form-group">
-          <label for="schedule-type">予定の種類</label>
-          <select id="schedule-type" required>
-            <option value="">種類を選択してください</option>
-            <option value="学校">学校</option>
-            <option value="部活動">部活動</option>
-            <option value="習い事">習い事</option>
-            <option value="予定">その他の予定</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="schedule-title">予定の名前</label>
-          <input
-            id="schedule-title"
-            type="text"
-            maxlength="100"
-            placeholder="例：吹奏楽部、塾、病院"
-            required
-          >
-        </div>
-
-        <div class="time-row">
-          <div class="form-group">
-            <label for="schedule-start">開始時刻</label>
-            <input id="schedule-start" type="time" required>
-          </div>
-
-          <span class="time-separator">〜</span>
-
-          <div class="form-group">
-            <label for="schedule-end">終了時刻</label>
-            <input id="schedule-end" type="time" required>
-          </div>
-        </div>
-
-        <button type="submit" class="add-schedule-button">
-          ＋ スケジュールを追加
-        </button>
-      </form>
-
-      <div class="plan-list-heading">
-        <h3>登録した予定</h3>
-        <span id="schedule-count" class="plan-count">0件</span>
-      </div>
-
-      <ul id="schedule-list" class="schedule-list"></ul>
-
-      <p id="schedule-empty" class="empty-message">
-        この日の予定はありません。
-      </p>
-    </section>
-
-    <!-- 勉強計画 -->
-    <section class="study-section">
-      <div class="section-heading">
-        <div>
-          <p class="section-subtitle">STUDY PLAN</p>
-          <h2>勉強計画</h2>
-        </div>
-      </div>
-
-      <p class="section-description">
-        テスト勉強や宿題の計画を立てよう。
-      </p>
-
-      <form id="study-form" class="study-form">
-        <div class="form-group">
-          <label for="study-subject">教科</label>
-          <select id="study-subject" required>
-            <option value="">教科を選択してください</option>
-            <option value="国語">国語</option>
-            <option value="数学">数学</option>
-            <option value="英語">英語</option>
-            <option value="理科">理科</option>
-            <option value="社会">社会</option>
-            <option value="その他">その他</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="study-content">勉強内容</label>
-          <input
-            id="study-content"
-            type="text"
-            maxlength="100"
-            placeholder="例：数学の問題集を10ページ進める"
-            required
-          >
-        </div>
-
-        <button type="submit" class="add-study-button">
-          ＋ 勉強予定を追加
-        </button>
-      </form>
-
-      <div class="plan-list-heading">
-        <h3>この日の勉強予定</h3>
-        <span id="plan-count" class="plan-count">0件</span>
-      </div>
-
-      <ul id="study-list" class="study-list"></ul>
-
-      <p id="study-empty" class="empty-message">
-        この日の勉強予定はありません。
-      </p>
-    </section>
-
-    <!-- ToDo -->
-    <section class="todo-section">
-      <div class="section-heading">
-        <div>
-          <p class="section-subtitle">TASK LIST</p>
+          <p class="section-label">TO DO LIST</p>
           <h2>やることリスト</h2>
         </div>
       </div>
 
       <form id="todo-form" class="todo-form">
-        <label for="todo-input">やることを入力</label>
-        <div class="form-row">
-          <input
-            id="todo-input"
-            type="text"
-            maxlength="100"
-            placeholder="例：英語の宿題をする"
-            required
-          >
-          <button type="submit">追加</button>
-        </div>
+        <input id="todo-input" type="text" placeholder="やることを入力..." required>
+        <button type="submit" class="primary-button">追加</button>
       </form>
 
-      <ul id="todo-list" class="todo-list"></ul>
-
-      <p id="empty-message" class="empty-message">
-        ToDoはありません。
-      </p>
+      <ul id="todo-list" class="item-list"></ul>
+      <p id="empty-message" class="empty-message">やることはまだありません。</p>
     </section>
 
     <footer>
-      <p>Study ToDo</p>
-      <p>予定とToDoはこのブラウザに保存されます。</p>
+      <p>Study ToDo - Your daily planner</p>
     </footer>
 
   </main>
+
+  <!-- 予定登録モーダル -->
+  <div id="event-modal" class="modal" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="modal-heading">
+        <div>
+          <p class="section-label">NEW SCHEDULE</p>
+          <h2>予定を登録</h2>
+          <p id="modal-date" class="modal-date"></p>
+        </div>
+        <button type="button" id="close-modal" class="close-button" aria-label="閉じる">×</button>
+      </div>
+
+      <form id="event-form">
+
+        <label for="event-type">予定の種類</label>
+        <select id="event-type" required>
+          <option value="">選択してください</option>
+          <option value="勉強計画">📚 勉強計画</option>
+          <option value="課題">📝 課題・提出物</option>
+          <option value="学校">🏫 学校</option>
+          <option value="部活動">🎺 部活動</option>
+          <option value="習い事">🎹 習い事</option>
+          <option value="その他">📅 その他</option>
+        </select>
+
+        <div id="subject-area" class="hidden">
+          <label for="event-subject">教科</label>
+          <select id="event-subject">
+            <option value="">教科を選択</option>
+            <option>国語</option>
+            <option>数学</option>
+            <option>英語</option>
+            <option>理科</option>
+            <option>社会</option>
+            <option>情報</option>
+            <option>その他</option>
+          </select>
+        </div>
+
+        <label for="event-title">予定の名前</label>
+        <input id="event-title" type="text" placeholder="例：数学の問題集、吹奏楽部" required>
+
+        <label for="event-detail">勉強内容・詳細</label>
+        <textarea id="event-detail" rows="3" placeholder="例：数学のワークP.20〜25"></textarea>
+
+        <div class="time-area">
+          <div>
+            <label for="event-start">開始時刻</label>
+            <input id="event-start" type="time">
+          </div>
+          <div>
+            <label for="event-end">終了時刻</label>
+            <input id="event-end" type="time">
+          </div>
+        </div>
+
+        <div id="deadline-area" class="hidden">
+          <label for="event-deadline">提出期限</label>
+          <input id="event-deadline" type="date">
+          <p class="field-note">期限の2日前から赤色で表示します。</p>
+        </div>
+
+        <div class="modal-buttons">
+          <button type="button" id="cancel-modal" class="secondary-button">キャンセル</button>
+          <button type="submit" class="primary-button">＋ 登録する</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
 </body>
 </html>
+      
+   
